@@ -108,11 +108,11 @@ youtube-sentiment-analysis/
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/your-username/youtube-sentiment-analysis.git
-cd youtube-sentiment-analysis
+git clone https://github.com/Codex610/Youtube-sentiment-analysis.git
+cd Youtube-sentiment-analysis
 
 python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
+venv/Scripts/Activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
