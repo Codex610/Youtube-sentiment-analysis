@@ -1,0 +1,6 @@
+model_path: best_model/
+max_length: 128
+device: cpu
+confidence_threshold: 0.5
+api_host: 0.0.0.0
+api_port: 8000

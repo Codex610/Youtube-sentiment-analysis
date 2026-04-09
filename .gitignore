@@ -1,0 +1,76 @@
+# ──────────────────────────────────────────────────────────────
+# .gitignore — YouTube Sentiment Analysis
+# ──────────────────────────────────────────────────────────────
+
+# ── Raw / processed data (large files, not for version control) ─
+data/raw/
+data/processed/
+
+# ── Trained model weights (large binary files) ────────────────
+best_model/
+*.bin
+*.pt
+*.safetensors
+
+# ── Training checkpoints ───────────────────────────────────────
+checkpoints/
+
+# ── Logs ──────────────────────────────────────────────────────
+logs/
+
+# ── Results (generated artefacts) ─────────────────────────────
+results/
+
+# ── Python cache ──────────────────────────────────────────────
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pycache
+
+# ── Virtual environments ───────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── Environment secrets ────────────────────────────────────────
+.env
+*.env
+!.env.example
+
+# ── Jupyter ────────────────────────────────────────────────────
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Pytest ────────────────────────────────────────────────────
+.pytest_cache/
+**/.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ── IDE / editor ───────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.user
+
+# ── OS artefacts ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Build / dist ──────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+
+# ── Temporary files ────────────────────────────────────────────
+*.tmp
+*.bak
+/tmp/

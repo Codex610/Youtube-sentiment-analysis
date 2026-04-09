@@ -1,0 +1,40 @@
+# ──────────────────────────────────────────────────────────────
+# Development Dockerfile
+# Includes src/, tests/, notebooks/, and dev dependencies.
+# Runs Uvicorn with --reload for hot-reloading during development.
+# ──────────────────────────────────────────────────────────────
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# ── System deps ────────────────────────────────────────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Python deps (production + dev) ────────────────────────────
+COPY requirements.txt .
+COPY requirements-dev.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements-dev.txt
+
+# ── All application code ───────────────────────────────────────
+COPY app/ ./app/
+COPY src/ ./src/
+COPY baselines/ ./baselines/
+COPY tests/ ./tests/
+COPY notebooks/ ./notebooks/
+COPY configs/ ./configs/
+
+# Copy model weights if they exist (optional in dev — may be missing)
+COPY best_model/ ./best_model/
+
+# ── Runtime ───────────────────────────────────────────────────
+EXPOSE 8000
+ENV PYTHONUNBUFFERED=1
+
+# Hot-reload enabled for faster dev iteration
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--log-level", "debug"]

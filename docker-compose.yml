@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  sentiment-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: youtube-sentiment:latest
+    container_name: sentiment-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Mount best_model so the container always uses the latest weights
+      # without needing a rebuild
+      - ./best_model:/app/best_model:ro
+    restart: unless-stopped
+    # Resource limits appropriate for a t2.medium (2 vCPU, 4 GB RAM)
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+        reservations:
+          memory: 512m
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Optional: development service with hot-reload
+  sentiment-api-dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    image: youtube-sentiment:dev
+    container_name: sentiment-api-dev
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./best_model:/app/best_model:ro
+      - ./app:/app/app          # live-reload app code
+      - ./src:/app/src           # live-reload src code
+    restart: unless-stopped
+    profiles:
+      - dev                      # only started with: docker-compose --profile dev up

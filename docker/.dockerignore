@@ -1,0 +1,55 @@
+# ──────────────────────────────────────────────────────────────
+# .dockerignore — files/dirs excluded from the Docker build context
+# ──────────────────────────────────────────────────────────────
+
+# Raw and processed data (large; not needed at runtime)
+data/
+
+# Per-epoch training checkpoints (large binary files)
+checkpoints/
+
+# Training & evaluation logs
+logs/
+
+# Result artefacts (images, reports)
+results/
+
+# Jupyter notebooks
+notebooks/
+
+# Python byte-compiled files
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment files (secrets must not enter the image)
+.env
+*.env
+
+# Git metadata
+.git/
+.gitignore
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# Pytest cache
+.pytest_cache/
+**/.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Large binary artefacts that will be volume-mounted instead
+# (uncomment if you prefer to always volume-mount model weights)
+# best_model/
